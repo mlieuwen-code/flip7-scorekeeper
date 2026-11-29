@@ -156,7 +156,99 @@
 .snowfall{position:fixed;inset:0;z-index:5;pointer-events:none;overflow:hidden}
 .snowfall i{position:absolute;top:-8vh;font-style:normal;color:#fff;text-shadow:0 0 6px #ffffffaa;animation:snow var(--t) linear var(--d) infinite;will-change:transform}
 @keyframes snow{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(var(--sx),58vh) rotate(160deg)}100%{transform:translate(0,118vh) rotate(320deg)}}
+.snowfall b{position:absolute;left:0;white-space:nowrap;font-weight:400;line-height:1;opacity:.92;animation:xfly var(--t) linear var(--d) infinite;will-change:transform}
+.snowfall b.rev{animation-name:xflyb}
+@keyframes xfly{from{transform:translateX(-40vw)}to{transform:translateX(112vw)}}
+@keyframes xflyb{from{transform:translateX(112vw)}to{transform:translateX(-40vw)}}
 .garland[hidden],.snowfall[hidden]{display:none}
+.hart{position:relative;z-index:2;display:flex;justify-content:center;align-items:flex-end;gap:7px;font-size:30px;line-height:1;margin:8px 0 2px}
+.hart span:nth-child(3){font-size:44px}
+@media (min-width:700px){.hart{font-size:48px;gap:14px}.hart span:nth-child(3){font-size:70px}}
+
+/* ---- Arcade: pinball table ---- */
+[data-skin="arcade"] body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 800' preserveAspectRatio='xMidYMid slice'%3E%3Crect width='400' height='800' fill='%2312102b'/%3E%3Cpath d='M26 800V170a174 174 0 0 1 348 0v630' fill='none' stroke='%2333c9ff' stroke-opacity='.3' stroke-width='6'/%3E%3Cpath d='M48 800V180a152 152 0 0 1 304 0v620' fill='none' stroke='%23ff3d9a' stroke-opacity='.22' stroke-width='3'/%3E%3Cg stroke='%2333c9ff' stroke-opacity='.45' stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M160 96v44M200 86v44M240 96v44'/%3E%3C/g%3E%3Cg fill='%23ffe14d' fill-opacity='.5'%3E%3Ccircle cx='180' cy='76' r='5'/%3E%3Ccircle cx='220' cy='76' r='5'/%3E%3C/g%3E%3Cg%3E%3Ccircle cx='128' cy='236' r='38' fill='%23ff3d9a' fill-opacity='.14' stroke='%23ff3d9a' stroke-opacity='.55' stroke-width='4'/%3E%3Ccircle cx='128' cy='236' r='19' fill='%23ffe14d' fill-opacity='.3'/%3E%3Ccircle cx='272' cy='236' r='38' fill='%2333c9ff' fill-opacity='.14' stroke='%2333c9ff' stroke-opacity='.55' stroke-width='4'/%3E%3Ccircle cx='272' cy='236' r='19' fill='%23ffe14d' fill-opacity='.3'/%3E%3Ccircle cx='200' cy='344' r='42' fill='%2319c98a' fill-opacity='.13' stroke='%2319c98a' stroke-opacity='.55' stroke-width='4'/%3E%3Ccircle cx='200' cy='344' r='21' fill='%23ffe14d' fill-opacity='.3'/%3E%3C/g%3E%3Cg fill='%23c77dff' fill-opacity='.45'%3E%3Crect x='56' y='410' width='10' height='26' rx='3'/%3E%3Crect x='56' y='446' width='10' height='26' rx='3'/%3E%3Crect x='56' y='482' width='10' height='26' rx='3'/%3E%3Crect x='334' y='410' width='10' height='26' rx='3'/%3E%3Crect x='334' y='446' width='10' height='26' rx='3'/%3E%3Crect x='334' y='482' width='10' height='26' rx='3'/%3E%3C/g%3E%3Cg fill='%2319c98a' fill-opacity='.16' stroke='%2319c98a' stroke-opacity='.5' stroke-width='3' stroke-linejoin='round'%3E%3Cpath d='M74 560l44 86H74z'/%3E%3Cpath d='M326 560l-44 86h44z'/%3E%3C/g%3E%3Cg fill='%23ffe14d' fill-opacity='.5' stroke='%23ffe14d' stroke-opacity='.8' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M112 700l70 32-4 12-74-28z'/%3E%3Cpath d='M288 700l-70 32 4 12 74-28z'/%3E%3C/g%3E%3Cg fill='%23ffffff' fill-opacity='.28'%3E%3Ccircle cx='200' cy='430' r='4'/%3E%3Ccircle cx='200' cy='470' r='4'/%3E%3Ccircle cx='200' cy='510' r='4'/%3E%3Ccircle cx='200' cy='550' r='4'/%3E%3Ccircle cx='200' cy='590' r='4'/%3E%3Ccircle cx='200' cy='630' r='4'/%3E%3C/g%3E%3Cpath d='M362 800V300' stroke='%23ffffff' stroke-opacity='.14' stroke-width='3'/%3E%3C/svg%3E");background-size:cover;background-position:center;background-attachment:fixed}
+[data-skin="arcade"] .hero{box-shadow:0 0 0 3px #33c9ff,0 0 24px #33c9ff88,0 5px 0 var(--shade)}
+[data-skin="arcade"] .scroller,[data-skin="arcade"] .foot{background:#12102be6}
+[data-skin="arcade"] .grid .rd{background:#12102b}
+.pball{position:absolute;left:0;top:0;width:17px;height:17px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#c3cbe0 45%,#5d6785);box-shadow:0 0 10px #ffffffaa;opacity:.85;animation:pinball 11s linear infinite;will-change:transform}
+@keyframes pinball{0%{transform:translate(88vw,98vh)}8%{transform:translate(88vw,10vh)}14%{transform:translate(60vw,3vh)}22%{transform:translate(30vw,28vh)}28%{transform:translate(66vw,30vh)}
+  36%{transform:translate(48vw,42vh)}44%{transform:translate(12vw,60vh)}52%{transform:translate(72vw,74vh)}60%{transform:translate(40vw,88vh)}66%{transform:translate(64vw,50vh)}
+  76%{transform:translate(20vw,30vh)}86%{transform:translate(50vw,96vh)}100%{transform:translate(50vw,112vh)}}
+/* ---- Quest: epic fantasy, all out ---- */
+[data-skin="quest"] body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='180'%3E%3Cg fill='none' stroke='%235a4424' stroke-opacity='.2' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 60l16-30 16 30M24 44l6 6 5-5M40 62l12-22 12 22'/%3E%3Cpath d='M150 40l14-26 14 26M160 26l4 5 5-4M176 44l10-18 10 18'/%3E%3Cpath d='M96 120v-10M90 112l6-14 6 14zM112 126v-9M107 119l5-12 5 12zM80 130v-8M76 124l4-10 4 10z'/%3E%3Cpath d='M10 150c14-8 26 6 40-2s24-6 36 0' stroke-dasharray='1 6'/%3E%3Cpath d='M130 96c12-10 22 4 34-4s20-2 30 4' stroke-dasharray='1 6'/%3E%3Cpath d='M190 150l8-8 8 8-8 8z'/%3E%3C/g%3E%3C/svg%3E"),radial-gradient(ellipse 50% 30% at 12% 8%,#b98c4a55,transparent 70%),radial-gradient(ellipse 46% 34% at 92% 78%,#a2783a4d,transparent 70%),radial-gradient(ellipse 60% 30% at 60% 40%,#fff6d640,transparent 70%);
+  background-size:220px 180px,100% 100%,100% 100%,100% 100%;background-attachment:scroll,fixed,fixed,fixed}
+[data-skin="quest"] .hero{padding-bottom:64px;background:linear-gradient(#f3dfa6,#e9c98a 55%,#d9b877);box-shadow:0 0 0 3px #d4a72c,0 0 0 6px #2e2414,0 9px 0 var(--shade)}
+[data-skin="quest"] .hero::before{content:"";position:absolute;left:0;right:0;bottom:12px;height:58px;top:auto;font-size:0;z-index:1;
+  background:#3f5a2e;clip-path:polygon(0 100%,0 62%,7% 40%,13% 58%,21% 22%,28% 52%,35% 34%,43% 60%,52% 8%,60% 50%,67% 30%,75% 56%,83% 26%,90% 54%,96% 40%,100% 58%,100% 100%)}
+[data-skin="quest"] .xq{position:absolute;left:0;right:0;bottom:12px;height:40px;z-index:1;background:#2c4222;
+  clip-path:polygon(0 100%,0 70%,10% 48%,18% 72%,30% 40%,40% 70%,49% 52%,58% 76%,70% 44%,80% 72%,90% 50%,100% 74%,100% 100%)}
+[data-skin="quest"] .logo b{background:#8c2f1b;position:relative;border-radius:8px 8px 40px 40px}
+[data-skin="quest"] .logo b::after{content:"\2694\FE0F";position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-size:28px}
+[data-skin="quest"] .btn{border-style:double;border-width:5px;border-radius:8px}
+[data-skin="quest"] .card,[data-skin="quest"] .tc,[data-skin="quest"] .pf{border-style:double;border-width:5px;border-color:#8a6410;border-radius:8px}
+[data-skin="quest"] .cd{border-radius:6px 6px 40% 40%;border-color:#8a6410;background:#f8efd6}
+[data-skin="quest"] .cd[aria-pressed="true"]{border-color:#2e2414}
+[data-skin="quest"] .h{font-family:var(--display);font-size:14px;letter-spacing:.14em;color:#6b4c12}
+[data-skin="quest"] .h::before{content:"\2726  "}[data-skin="quest"] .h::after{content:"  \2726"}
+[data-skin="quest"] .bar h1{letter-spacing:.08em}
+[data-skin="quest"] .hart{margin-top:16px}[data-skin="quest"] .hero p{position:relative;z-index:2}
+[data-skin="quest"] .fin{font-family:var(--script)}
+/* ---- Casino, all out ---- */
+[data-skin="vegas"] body{background-image:radial-gradient(ellipse 80% 40% at 50% -8%,#ffcc3330,transparent 70%),radial-gradient(var(--dot) 1.4px,transparent 1.9px);background-size:100% 100%,13px 13px;background-attachment:fixed,scroll}
+[data-skin="vegas"] .bar{padding-top:22px}
+[data-skin="vegas"] .garland::before{background-image:radial-gradient(circle 5px at 12px 10px,#ffcc33 96%,transparent),radial-gradient(circle 5px at 60px 10px,#ffcc33 96%,transparent);filter:drop-shadow(0 0 6px #ffcc33);animation-duration:.7s}
+[data-skin="vegas"] .garland::after{background-image:radial-gradient(circle 5px at 36px 10px,#fff3c0 96%,transparent),radial-gradient(circle 5px at 84px 10px,#fff3c0 96%,transparent);filter:drop-shadow(0 0 6px #fff3c0);animation-duration:.7s;animation-delay:-.35s}
+[data-skin="vegas"] .logo span{text-shadow:0 0 8px #ffcc33,0 0 22px #ff7a1a,2px 3px 0 #000;-webkit-text-stroke:1px #7a4a00;animation:neon 2.4s ease-in-out infinite}
+@keyframes neon{0%,100%{filter:brightness(1.1)}45%{filter:brightness(1.1)}50%{filter:brightness(.6)}55%{filter:brightness(1.15)}}
+[data-skin="vegas"] .logo b{background:#e0123a;position:relative;box-shadow:0 0 18px #ff4d6a,4px 5px 0 #000}
+[data-skin="vegas"] .logo b::after{content:"\1F3B2";position:absolute;top:-18px;right:-16px;font-size:28px;transform:rotate(14deg)}
+[data-skin="vegas"] .hero{box-shadow:0 0 0 3px #ffcc33,0 0 26px #ffcc3366,0 5px 0 var(--shade)}
+[data-skin="vegas"] .crown{font-size:0}[data-skin="vegas"] .crown::after{content:"\1F4B0";font-size:19px}
+[data-skin="vegas"] .cd{background:#fffaf0;color:var(--h);border-color:#ffcc33}
+[data-skin="vegas"] .cd[aria-pressed="true"]{background:var(--h);color:#fffaf0;border-color:#ffcc33;box-shadow:0 0 12px #ffcc33}
+[data-skin="vegas"] .mods .cd,[data-skin="vegas"] .cd.x2{--h:#9a6a00}
+[data-skin="vegas"] .btn.primary{box-shadow:0 4px 0 #000,0 0 14px #ff4d6a88}
+[data-skin="vegas"] .sd.first,[data-skin="vegas"] .wins{box-shadow:0 0 16px #ffcc3399,0 3px 0 #000}
+/* ---- Vacation, all out ---- */
+[data-skin="beach"] body{background-image:radial-gradient(circle at 86% 7%,#fff3a8 0 46px,#ffe07a99 47px 70px,transparent 72px),linear-gradient(#aee4f5,#e6f8f4 46%,#fbeccb);background-size:100% 100%;background-attachment:fixed}
+[data-skin="beach"] .bar{padding-top:26px}
+[data-skin="beach"] .garland{height:24px}
+[data-skin="beach"] .garland::before{animation:none;filter:none;background-size:88px 24px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='24'%3E%3Cpath d='M0 3h88' stroke='%230f4a58' stroke-width='2'/%3E%3Cpath d='M2 4h18l-9 17z' fill='%23ff6b5a'/%3E%3Cpath d='M24 4h18l-9 17z' fill='%23ffd04a'/%3E%3Cpath d='M46 4h18l-9 17z' fill='%2314a88a'/%3E%3Cpath d='M68 4h18l-9 17z' fill='%231c9fd0'/%3E%3C/svg%3E")}
+[data-skin="beach"] .garland::after{display:none}
+[data-skin="beach"] .hero{padding-bottom:42px;background:linear-gradient(#8fdcf0,#c9f0ee 62%,#f7e3b0 62%)}
+[data-skin="beach"] .hero::before{content:"";position:absolute;left:-60px;right:0;bottom:12px;height:18px;z-index:1;font-size:0;top:auto;transform:none;
+  background:radial-gradient(circle at 15px -6px,transparent 15px,#1c9fd0 16px 19px,#7fdbe0 20px) 0 0/30px 18px repeat-x;animation:waves 3.2s linear infinite}
+@keyframes waves{to{background-position:30px 0}}
+[data-skin="beach"] .logo b{background:#ff6b5a;position:relative}
+[data-skin="beach"] .logo b::after{content:"\1F33A";position:absolute;top:-18px;left:-14px;font-size:28px;transform:rotate(-14deg)}
+[data-skin="beach"] .crown{font-size:0}[data-skin="beach"] .crown::after{content:"\1F60E";font-size:19px}
+[data-skin="beach"] .btn{border-radius:999px}
+[data-skin="beach"] .card,[data-skin="beach"] .tc,[data-skin="beach"] .aw,[data-skin="beach"] .game,[data-skin="beach"] .stt{border-radius:20px}
+/* ---- Blue & Gold, all out ---- */
+[data-skin="hoops"] body{background-image:radial-gradient(circle at 50% 104%,transparent 0 150px,#ffffff26 151px 155px,transparent 156px),radial-gradient(circle at 50% 104%,#ffc21a14 0 150px,transparent 151px),
+  linear-gradient(90deg,transparent calc(50% - 2px),#ffffff1c calc(50% - 2px) calc(50% + 2px),transparent calc(50% + 2px)),repeating-linear-gradient(90deg,#00000000 0 46px,#0000001f 46px 48px);background-size:100% 100%;background-attachment:fixed}
+[data-skin="hoops"] .hero{background:linear-gradient(#18398a,#12306f);box-shadow:0 0 0 3px #ffc21a,0 5px 0 var(--shade)}
+[data-skin="hoops"] .hero::before{content:"";position:absolute;left:50%;top:auto;bottom:12px;width:230px;height:115px;margin-left:-115px;border:4px solid #ffffff2e;border-bottom:0;border-radius:230px 230px 0 0;font-size:0}
+[data-skin="hoops"] .logo span{color:#ffc21a;text-shadow:3px 4px 0 #071a45;-webkit-text-stroke:1.5px #071a45;font-style:italic}
+[data-skin="hoops"] .logo b{background:#ffc21a;color:#10204a;position:relative;border-radius:10px 10px 22px 22px}
+[data-skin="hoops"] .logo b::after{content:"\1F3C0";position:absolute;top:-20px;right:-16px;font-size:30px;animation:dribble .9s cubic-bezier(.3,0,.7,1) infinite alternate}
+@keyframes dribble{from{transform:translateY(-10px)}to{transform:translateY(10px)}}
+[data-skin="hoops"] .crown{font-size:0}[data-skin="hoops"] .crown::after{content:"\1F525";font-size:19px}
+[data-skin="hoops"] .cd{background:#fdf6e0;color:#18398a;border-color:#ffc21a}
+[data-skin="hoops"] .cd[aria-pressed="true"]{background:#ffc21a;color:#10204a;border-color:#fdf6e0}
+[data-skin="hoops"] .ph .tt,[data-skin="hoops"] .num{font-style:italic}
+[data-skin="hoops"] .bar{background:#0b1f52}
+[data-skin="hoops"] .bar h1{color:#ffc21a;text-shadow:0 0 10px #ffc21a66;letter-spacing:.06em;text-transform:uppercase}
+/* ---- Deer Camp, all out ---- */
+[data-skin="camo"] .hero{box-shadow:0 0 0 3px #ff7a1a,0 5px 0 var(--shade)}
+[data-skin="camo"] .hero::before{content:"";position:absolute;left:0;right:0;bottom:12px;height:26px;top:auto;font-size:0;z-index:1;
+  background:repeating-linear-gradient(82deg,transparent 0 7px,#2a2f1c 7px 9px,transparent 9px 15px),repeating-linear-gradient(98deg,transparent 0 11px,#586039 11px 13px,transparent 13px 19px);
+  -webkit-mask-image:linear-gradient(transparent,#000 70%);mask-image:linear-gradient(transparent,#000 70%)}
+[data-skin="camo"] .logo b{background:#ff7a1a;color:#191c0e;position:relative}
+[data-skin="camo"] .crown{font-size:0}[data-skin="camo"] .crown::after{content:"\1F3AF";font-size:18px}
+[data-skin="camo"] .btn.primary{box-shadow:0 4px 0 #191c0e,0 0 0 2px #191c0e inset}
+[data-skin="camo"] .cd{border-style:dashed}
+[data-skin="camo"] .cd[aria-pressed="true"]{border-style:solid}
 [data-skin="camo"]{
   --bg:#343a24; --surface:#454c30; --ink:#f1ead2; --muted:#c0b995; --line:#5d6541;
   --accent:#ff7a1a; --sun:#e8c35a; --good:#8fbf4f; --bust:#e05038; --ice:#6fb7c9; --pink:#d98fa0;
@@ -434,7 +526,7 @@ tr.live .rd{background:var(--sun);color:var(--ink)}
   .sd{padding:8px 12px;gap:2px 8px}.sd .nm{display:inline}.sd .sc{font-size:26px}.sd .em{font-size:26px}.sd .pl{font-size:13px}
 }
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}
-  .snowfall i{animation:snow var(--t) linear var(--d) infinite!important}}
+  .snowfall i{animation:snow var(--t) linear var(--d) infinite!important}.snowfall b{animation:xfly var(--t) linear var(--d) infinite!important}.snowfall b.rev{animation-name:xflyb!important}.pball{animation:pinball 11s linear infinite!important}}
 
 /* text colours that depend on what they sit on */
 .card.sun,.game .win,.tile.on,.f7b,.sd.first,.sd.first .pl,tr.live .rd,.ph .tag.w,.bdg.f7,.toast.sun,.cd[aria-pressed="true"]{color:var(--on)}
@@ -604,7 +696,7 @@ tr.live .rd{background:var(--sun);color:var(--ink)}
 (function(){
 "use strict";
 var KEY="flip7-scorekeeper-v2";
-var VERSION="20261129-053654";
+var VERSION="20261129-054602";
 var NUMS=[0,1,2,3,4,5,6,7,8,9,10,11,12], MODS=[2,4,6,8,10];
 var EMO=["🦊", "🐻", "🦉", "🐸", "🐙", "🦁", "🐼", "🐨", "🐯", "🐵", "🦄", "🐲", "🦖", "🐳", "🦋", "🐝", "🐢", "🦩", "🐧", "🦝", "🐶", "🐱", "🐭", "🐹", "🐰", "🐮", "🐷", "🐔", "🦆", "🦅", "🦇", "🐺", "🐗", "🐴", "🦓", "🦒", "🐘", "🦏", "🦛", "🐪", "🦘", "🦥", "🦦", "🦨", "🦔", "🐿", "🦜", "🦚", "🦢", "🐊", "🐍", "🦎", "🦈", "🐬", "🐡", "🦀", "🦞", "🦑", "🐌", "🐞", "🦗", "🕷", "😎", "🤠", "🥳", "🤓", "😈", "👻", "👽", "🤖", "🎃", "💀", "🤡", "👹", "🧙", "🧛", "🧟", "🧜", "🧚", "🥷", "🦸", "🦹", "🤴", "👸", "🎅", "🧑‍🚀", "🌵", "🍄", "🌻", "🌴", "🍀", "🌈", "🔥", "⚡", "❄️", "🌙", "⭐", "☀️", "🌊", "🌋", "☄️", "🪐", "🍕", "🌮", "🍩", "🍔", "🍟", "🌭", "🥨", "🥑", "🍉", "🍓", "🍒", "🍍", "🥥", "🌶", "🧀", "🥓", "🍪", "🧁", "🍦", "🍿", "🍺", "☕", "🎸", "🚀", "👑", "💎", "🎲", "🃏", "🎯", "🎱", "🏆", "🎩", "🕶", "🧨", "💣", "🔮", "🧲", "🛸", "🚂", "🚜", "🏎", "⚓", "🎈", "🪓", "🔨", "🧰", "⚽", "🏀", "🏈", "⚾", "🏒", "🥊", "🎳", "🛹", "🏄", "🎣"];
 var TAGS=["Push your luck. We\u2019ll do the math.","One more card. What could go wrong?","Hit me. No, wait. Okay, hit me.","Counting cards so you don\u2019t have to."];
@@ -640,18 +732,24 @@ var QX={bust:["Coal for {n}. Bust!","{n} got tangled in the lights.","Bah, humbu
   ice:["{b} left {n} out in the snow.","Frosty! {b} froze {n}.","{b} hit {n} with a snowball."],
   self:["{n} froze like a snowman."],cold:["{n} is frozen like a snowman."],f7:["FLIP 7! {n} is top of the nice list. +15!","FLIP 7! A Christmas miracle for {n}. +15!"],
   big:["Ho ho ho! {n} unwraps {s}.","{s} points under the tree for {n}.","Jingle all the way! {n} banks {s}."],saved:["A Christmas miracle, then bust anyway. Poor {n}."]};
+var QQ={bust:["The dragon got {n}. Bust!","{n} took the wrong fork in the road.","Alas, {n} woke the troll.","{n}\u2019s torch went out in the dark."],
+  ice:["{b} cast a frost hex upon {n}.","{b} left {n} snowbound in the high pass."],self:["{n} stood frozen at the gate."],cold:["{n} is turned to stone."],
+  f7:["FLIP 7! {n} completes the quest. +15!","FLIP 7! Songs will be sung of {n}. +15!"],
+  big:["A hoard of {s} for {n}!","{n} returns from the mountain with {s}."],saved:["Saved by a lucky charm, then fell anyway. Poor {n}."]};
 var QC={bust:["{n} spooked the herd. Bust!","{n} stepped on a twig.","The ducks saw {n} coming.","Nothing in the freezer for {n}."],ice:["{b} froze {n} like a deer in headlights.","{b} left {n} out in the cold blind."],
   self:["{n} froze up in the stand."],cold:["{n} froze like a deer in headlights."],f7:["FLIP 7! {n} tagged out. +15!"],
   big:["Trophy buck! {n} bags {s}.","{n} limits out with {s}.","{n} hauls in {s}. Somebody get the truck."],saved:["Second shot, still a miss. Poor {n}."]};
-var QV={bust:["House wins. {n} busts.","{n} went all in. Bad call.","Snake eyes for {n}."],ice:["{b} cashed {n} out early.","{b} cut {n} off at the table."],
+var QV={bust:["{n} hit on 20. Bust!","The dealer thanks {n} for their donation.","House wins. {n} busts.","{n} went all in. Bad call.","Snake eyes for {n}."],ice:["{b} cashed {n} out early.","{b} cut {n} off at the table."],
   self:["{n} folded on their own."],cold:["{n} is out of the hand."],f7:["JACKPOT! {n} flips 7. +15!"],
   big:["High roller! {n} banks {s}.","{s} on the table. {n} is on a heater."],saved:["One more spin, then bust anyway. Poor {n}."]};
-var QB={bust:["{n} got sunburnt. Bust!","{n} missed the flight.","Lost luggage for {n}."],ice:["{b} dropped ice down {n}\u2019s shirt.","Brain freeze! {b} got {n} with a slushie."],
+var QB={bust:["A seagull stole {n}\u2019s lunch.","{n} fell off the paddleboard.","{n} got sunburnt. Bust!","{n} missed the flight.","Lost luggage for {n}."],ice:["{b} dropped ice down {n}\u2019s shirt.","Brain freeze! {b} got {n} with a slushie."],
   self:["{n} fell asleep in the shade."],cold:["{n} is chilling by the pool."],f7:["FLIP 7! {n} got the upgrade to first class. +15!"],
   big:["{n} banks {s}. Drinks are on them.","{s} points and an ocean view for {n}."],saved:["Extra sunscreen, burnt anyway. Poor {n}."]};
-var QH={bust:["Airball! {n} busts.","{n} got blocked at the rim.","Traveling. {n} turns it over."],ice:["{b} put {n} on the bench.","{b} iced {n} at the line."],
+var QH={bust:["Brick! {n} busts.","{n} stepped out of bounds.","Airball! {n} busts.","{n} got blocked at the rim.","Traveling. {n} turns it over."],ice:["{b} put {n} on the bench.","{b} iced {n} at the line."],
   self:["{n} called their own timeout."],cold:["{n} is riding the bench."],f7:["FLIP 7! {n} from downtown! +15!"],
   big:["Splash! {n} drains {s}.","{n} is heating up with {s}."],saved:["Got the rebound, missed again. Poor {n}."]};
+var SKTAG={quest:"Gather thy company. The road is long and the deck is deep.",arcade:"Insert coin. Push your luck.",xmas:"Deck the halls. Flip the cards.",vegas:"What happens at the table stays at the table.",beach:"Out of office. Flipping cards.",hoops:"Ball don\u2019t lie. Neither does the scoresheet.",camo:"Sit still, stay quiet, flip seven."};
+var HART={quest:["\ud83d\udcdc","\ud83d\udee1\ufe0f","\ud83d\udc09","\u2694\ufe0f","\ud83c\udff0"],vegas:["\ud83c\udfb2","\ud83c\udccf","\ud83c\udfb0","\ud83c\udf52","\ud83d\udcb0"],beach:["\ud83c\udf34","\ud83c\udf79","\ud83c\udfdd","\ud83c\udfc4","\ud83d\udc1a"],hoops:["\ud83d\udc5f","\ud83c\udfc6","\ud83c\udfc0","\ud83d\udd25","\ud83d\udce3"]};
 var XART='<div class="xart" aria-hidden="true"><span>\ud83c\udf84</span><span>\ud83c\udf81</span><span>\ud83c\udf85</span><span>\ud83e\udd8c</span><span>\u26c4</span><span>\ud83c\udf81</span></div>';
 var CAMOART='<div class="camoart" aria-hidden="true"><span>\ud83e\udd8c</span>'+
   '<svg viewBox="0 0 220 44"><path d="M2 30l42-13h34v8l-22 3-34 12H2z" fill="#7a4a22" stroke="#191c0e" stroke-width="2" stroke-linejoin="round"/>'+
@@ -671,22 +769,37 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function sum(a){return a.reduce(function(x,y){return x+y;},0);}
 var SKINS=[["retro","Retro 70s","Cream paper, sunburst and racing stripes"],["bright","Bright","Bold primaries on a clean light background"],
-  ["diner","Diner","Mint, cherry red and a checkerboard trim"],["arcade","Arcade","Dark, neon and pixelated"],["felt","Card Night","Green felt with gold lettering"],["quest","Quest","Old parchment, forest green and gold"],["spell","Spellbook","Midnight sky, candle gold and bubbling potions"],["flap","Flip Board","A split-flap scoreboard, with seven cards to flip on the way to the target"],["xmas","Christmas","Evergreen and cranberry, falling snow, twinkling lights and candy canes"],["camo","Deer Camp","Camo and blaze orange, with deer, ducks and a rifle"],
-  ["vegas","Casino","Neon red and gold on black, with a stack of coins"],["beach","Vacation","Turquoise sea, sand and sunset coral"],
-  ["hoops","Blue & Gold","Hardwood blue and gold for basketball night"],["sweets","Sweet Trail","Candy colours, with a board-game path for the scores"]];
+  ["diner","Diner","Mint, cherry red and a checkerboard trim"],["arcade","Arcade","A neon pinball table with a bouncing silver ball"],["felt","Card Night","Green felt with gold lettering"],["quest","Quest","An old map, mountain ranges, drifting embers and a dragon overhead"],["spell","Spellbook","Midnight sky, candle gold and bubbling potions"],["flap","Flip Board","A split-flap scoreboard, with seven cards to flip on the way to the target"],["xmas","Christmas","Evergreen and cranberry, falling snow, twinkling lights and candy canes"],["camo","Deer Camp","Camo and blaze orange, falling leaves, ducks overhead, deer and a rifle"],
+  ["vegas","Casino","Neon lights, a chasing marquee, playing cards and falling card suits"],["beach","Vacation","Sun, drifting clouds, rolling waves, bunting and falling blossoms"],
+  ["hoops","Blue & Gold","Court lines, arena confetti and a bouncing ball in blue and gold"],["sweets","Sweet Trail","Candy colours, with a board-game path for the scores"]];
+var AMB={
+  arcade:{n:0,ch:[""],sz:[0,0],t:[1,1],extra:'<u class="pball"></u>'},
+  quest:{n:16,ch:["\u2022","\u2726"],col:["#ffb347","#ffd75e","#ff8a3a"],sz:[6,12],t:[14,26],op:.55,fly:[{c:"\ud83d\udc09",top:9,t:54,d:-12,s:34,back:true}]},
+  xmas:{n:34,ch:["\u2744","\u2022","\u2022","\u2744","\u2022"],sz:[7,14],t:[8,18],col:["#ffffff"]},
+  camo:{n:14,ch:["\ud83c\udf42","\ud83c\udf41"],sz:[13,21],t:[10,20],op:.7,
+    fly:[{c:"\ud83e\udd86 \ud83e\udd86 \ud83e\udd86",top:12,t:30,d:-4,s:20,back:true},{c:"\ud83e\udd86 \ud83e\udd86",top:27,t:46,d:-30,s:15,back:true}]},
+  vegas:{n:22,ch:["\u2660","\u2665","\u2666","\u2663","\u2726"],col:["#ffcc33","#ff4d6a","#ffcc33","#ff4d6a","#fff3c0"],sz:[10,19],t:[12,24],op:.35},
+  beach:{n:9,ch:["\ud83c\udf3a","\ud83c\udf38"],sz:[12,18],t:[14,24],op:.7,
+    fly:[{c:"\u2601\ufe0f",top:5,t:70,d:-20,s:46},{c:"\u2601\ufe0f",top:14,t:96,d:-62,s:30},{c:"\u2708\ufe0f",top:21,t:40,d:-6,s:20}]},
+  hoops:{n:24,ch:["\u25ae"],col:["#ffc21a","#fdf6e0","#6cc5ff","#ffc21a"],sz:[8,13],t:[9,18],op:.6}
+};
 function skinOK(k){return SKINS.some(function(x){return x[0]===k;});}
 function applySkin(){
   try{
     var k=skinOK(S.skin)?S.skin:"retro", el=document.documentElement;
     if(el.getAttribute("data-skin")!==k){el.setAttribute("data-skin",k);
       var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",getComputedStyle(el).getPropertyValue("--bg").trim());}
-    var x=k==="xmas", g=document.getElementById("garland"), sn=document.getElementById("snowfall");
-    if(g)g.hidden=!x;
-    if(sn){sn.hidden=!x;
-      if(x&&!sn.firstChild){var h="";for(var i=0;i<34;i++){var big=i%5===0;
-        h+='<i style="left:'+(Math.random()*100).toFixed(1)+'%;font-size:'+(big?16+Math.random()*10:7+Math.random()*7).toFixed(0)+'px;opacity:'+(.55+Math.random()*.4).toFixed(2)+
-          ';--t:'+(8+Math.random()*10).toFixed(1)+'s;--d:-'+(Math.random()*18).toFixed(1)+'s;--sx:'+(Math.random()*60-30).toFixed(0)+'px">'+(big?"\u2744":"\u2022")+'</i>';}
-        sn.innerHTML=h;}}
+    var a=AMB[k], g=document.getElementById("garland"), sn=document.getElementById("snowfall");
+    if(g)g.hidden=!(k==="xmas"||k==="vegas"||k==="beach");
+    if(sn){sn.hidden=!a;
+      if(a&&sn.getAttribute("data-k")!==k){
+        var h="",R=Math.random;
+        for(var i=0;i<a.n;i++){var c=a.ch[i%a.ch.length], big=c==="\u2744";
+          h+='<i style="left:'+(R()*100).toFixed(1)+'%;font-size:'+(big?16+R()*10:a.sz[0]+R()*(a.sz[1]-a.sz[0])).toFixed(0)+'px;opacity:'+((a.op||.6)+R()*.35).toFixed(2)+
+            (a.col?';color:'+a.col[i%a.col.length]+';text-shadow:0 0 6px '+a.col[i%a.col.length]+'88':'')+
+            ';--t:'+(a.t[0]+R()*(a.t[1]-a.t[0])).toFixed(1)+'s;--d:-'+(R()*a.t[1]).toFixed(1)+'s;--sx:'+(R()*70-35).toFixed(0)+'px">'+c+'</i>';}
+        (a.fly||[]).forEach(function(f){h+='<b class="'+(f.back?'rev':'')+'" style="top:'+f.top+'%;font-size:'+f.s+'px;--t:'+f.t+'s;--d:'+f.d+'s">'+f.c+'</b>';});
+        sn.innerHTML=h+(a.extra||"");sn.setAttribute("data-k",k);}}
   }catch(e){}
 }
 var HUES=["#b9c2c9","#f2b632","#f08a3c","#e4572e","#d2475d","#c2557a","#9a6bb0","#6f7fc0","#4a97c4","#2f9f9a","#58a55c","#9bbb3c","#d9a441"];
@@ -694,13 +807,16 @@ function hue(n){
   if(S.skin==="bright")return "hsl("+((n*27+195)%360)+" 85% 66%)";
   if(S.skin==="sweets")return "hsl("+((n*29+330)%360)+" 92% 70%)";
   if(S.skin==="xmas")return ["#c8202f","#1f8a4c","#b8860b"][n%3];
+  if(S.skin==="vegas")return n%2?"#16161d":"#d0122f";
+  if(S.skin==="beach")return ["#ff6b5a","#ffd04a","#14c0a0","#3fb8e8","#ff8fc0"][n%5];
+  if(S.skin==="camo")return ["#c8b06a","#8fa24a","#ff8a3a","#a8875a"][n%4];
   if(S.skin==="spell")return "hsl("+((n*27+250)%360)+" 78% 68%)";
   if(S.skin==="arcade")return "hsl("+((n*27+150)%360)+" 95% 62%)";
   return HUES[n];
 }
 function toast(kind,color,vars){
   try{
-    var QT={sweets:QS,spell:QM,xmas:QX,camo:QC,vegas:QV,beach:QB,hoops:QH}, list=(QT[S.skin]&&QT[S.skin][kind])||Q[kind], t=list[Math.floor(Math.random()*list.length)].replace(/\{(\w)\}/g,function(m,k){return vars[k];});
+    var QT={quest:QQ,sweets:QS,spell:QM,xmas:QX,camo:QC,vegas:QV,beach:QB,hoops:QH}, list=(QT[S.skin]&&QT[S.skin][kind])||Q[kind], t=list[Math.floor(Math.random()*list.length)].replace(/\{(\w)\}/g,function(m,k){return vars[k];});
     var el=document.getElementById("toast");
     el.textContent=t;el.className="toast"+(color==="var(--sun)"?" sun":"");el.style.setProperty("--k",color);
     void el.offsetWidth;el.className+=" show";
@@ -711,7 +827,7 @@ function confetti(big){
     if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
     var c=document.createElement("canvas"),W=c.width=window.innerWidth,H=c.height=window.innerHeight,x=c.getContext("2d");
     c.className="confetti";document.body.appendChild(c);
-    var cols=S.skin==="xmas"?["#e0243a","#27a05a","#f2c230","#ffffff"]:S.skin==="sweets"?TCOL:S.skin==="spell"?["#f2c14e","#8e5cf7","#ffffff","#5ec8f2","#e07ad0"]:["#e4572e","#f2b632","#2f7f93","#5b8c3a","#c2557a","#3b2416"],N=big?220:110,ps=[],dur=big?3400:2300;
+    var cols=S.skin==="quest"?["#d4a72c","#8c2f1b","#4a6b2f","#f8efd6"]:S.skin==="xmas"?["#e0243a","#27a05a","#f2c230","#ffffff"]:S.skin==="vegas"?["#ffcc33","#e0123a","#fff3c0","#ffcc33"]:S.skin==="beach"?["#ff6b5a","#ffd04a","#14a88a","#1c9fd0","#e85aa0"]:S.skin==="hoops"?["#ffc21a","#1d4fd0","#fdf6e0","#ffc21a"]:S.skin==="camo"?["#ff7a1a","#8fa24a","#c8b06a","#5b4a2e"]:S.skin==="sweets"?TCOL:S.skin==="spell"?["#f2c14e","#8e5cf7","#ffffff","#5ec8f2","#e07ad0"]:["#e4572e","#f2b632","#2f7f93","#5b8c3a","#c2557a","#3b2416"],N=big?220:110,ps=[],dur=big?3400:2300;
     for(var i=0;i<N;i++)ps.push({x:W/2+(Math.random()-.5)*W*.5,y:H*.38,vx:(Math.random()-.5)*(big?22:15),vy:-Math.random()*16-5,
       s:7+Math.random()*8,r:Math.random()*6,vr:(Math.random()-.5)*.5,c:cols[i%cols.length]});
     var t0=performance.now();
@@ -994,7 +1110,7 @@ function gridHTML(g,ro){
 
 /* ---------- screens ---------- */
 function vHome(){
-  var h='<div class="hero"><h1 class="logo" aria-label="Flip 7"><span>F</span><span>L</span><span>I</span><span>P</span><b>7</b></h1><p>'+esc(S.skin==="xmas"?"Deck the halls. Flip the cards.":TAG)+'</p>'+(S.skin==="camo"?CAMOART:S.skin==="xmas"?XART:'')+'</div>';
+  var h='<div class="hero"><h1 class="logo" aria-label="Flip 7"><span>F</span><span>L</span><span>I</span><span>P</span><b>7</b></h1><p>'+esc(SKTAG[S.skin]||TAG)+'</p>'+(S.skin==="camo"?CAMOART:S.skin==="xmas"?XART:HART[S.skin]?(S.skin==="quest"?'<div class="xq"></div>':'')+'<div class="hart" aria-hidden="true">'+HART[S.skin].map(function(e){return '<span>'+e+'</span>';}).join("")+'</div>':'')+'</div>';
   if(S.game){
     var g=S.game;
     h+='<section class="card sun"><strong>Game in progress · round '+g.rounds.length+'</strong>'+
