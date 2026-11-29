@@ -604,6 +604,7 @@ tr.live .rd{background:var(--sun);color:var(--ink)}
 (function(){
 "use strict";
 var KEY="flip7-scorekeeper-v2";
+var VERSION="20261129-053654";
 var NUMS=[0,1,2,3,4,5,6,7,8,9,10,11,12], MODS=[2,4,6,8,10];
 var EMO=["🦊", "🐻", "🦉", "🐸", "🐙", "🦁", "🐼", "🐨", "🐯", "🐵", "🦄", "🐲", "🦖", "🐳", "🦋", "🐝", "🐢", "🦩", "🐧", "🦝", "🐶", "🐱", "🐭", "🐹", "🐰", "🐮", "🐷", "🐔", "🦆", "🦅", "🦇", "🐺", "🐗", "🐴", "🦓", "🦒", "🐘", "🦏", "🦛", "🐪", "🦘", "🦥", "🦦", "🦨", "🦔", "🐿", "🦜", "🦚", "🦢", "🐊", "🐍", "🦎", "🦈", "🐬", "🐡", "🦀", "🦞", "🦑", "🐌", "🐞", "🦗", "🕷", "😎", "🤠", "🥳", "🤓", "😈", "👻", "👽", "🤖", "🎃", "💀", "🤡", "👹", "🧙", "🧛", "🧟", "🧜", "🧚", "🥷", "🦸", "🦹", "🤴", "👸", "🎅", "🧑‍🚀", "🌵", "🍄", "🌻", "🌴", "🍀", "🌈", "🔥", "⚡", "❄️", "🌙", "⭐", "☀️", "🌊", "🌋", "☄️", "🪐", "🍕", "🌮", "🍩", "🍔", "🍟", "🌭", "🥨", "🥑", "🍉", "🍓", "🍒", "🍍", "🥥", "🌶", "🧀", "🥓", "🍪", "🧁", "🍦", "🍿", "🍺", "☕", "🎸", "🚀", "👑", "💎", "🎲", "🃏", "🎯", "🎱", "🏆", "🎩", "🕶", "🧨", "💣", "🔮", "🧲", "🛸", "🚂", "🚜", "🏎", "⚓", "🎈", "🪓", "🔨", "🧰", "⚽", "🏀", "🏈", "⚾", "🏒", "🥊", "🎳", "🛹", "🏄", "🎣"];
 var TAGS=["Push your luck. We\u2019ll do the math.","One more card. What could go wrong?","Hit me. No, wait. Okay, hit me.","Counting cards so you don\u2019t have to."];
@@ -720,6 +721,23 @@ function confetti(big){
         x.save();x.translate(p.x,p.y);x.rotate(p.r);x.globalAlpha=Math.max(0,1-k*k);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/3,p.s,p.s*.66);x.restore();});
       if(k<1)requestAnimationFrame(f);else c.remove();
     })(t0);
+  }catch(e){}
+}
+function say(text,color){
+  try{var el=document.getElementById("toast");el.textContent=text;el.className="toast";el.style.setProperty("--k",color||"var(--ink)");el.style.color="var(--bg)";void el.offsetWidth;el.className+=" show";}catch(e){}
+}
+/* Self-update: the site publishes version.json beside the page. If it names a newer build than this one,
+   reload from a fresh address so a cached copy on a phone's home screen can't keep the old version. */
+function checkUpdate(manual){
+  try{
+    if(window.claude||!/^https?:$/.test(location.protocol)){if(manual)say("This copy updates itself.");return;}
+    fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json();}).then(function(j){
+      if(!j||!j.v||j.v===VERSION){if(manual)say("You\u2019re on the latest version.","var(--good)");return;}
+      var tried=null;try{tried=sessionStorage.getItem("f7upd");}catch(e){}
+      if(!manual&&(tried===j.v||ui.sheet||ui.modal||ui.pe))return;
+      try{sessionStorage.setItem("f7upd",j.v);}catch(e){}
+      save();location.replace(location.pathname+"?v="+encodeURIComponent(j.v));
+    }).catch(function(){if(manual)say("Couldn\u2019t check. Are you online?","var(--bust)");});
   }catch(e){}
 }
 function plural(n,w){return n+" "+w+(n===1?"":"s");}
@@ -994,7 +1012,8 @@ function vHome(){
       oth.map(function(p){return '<span class="oth">'+esc(p.emoji)+' '+tot(g,p.id)+'</span>';}).join("")+
       '<span class="meta">'+plural(g.rounds.length,"rd")+'<br>'+esc(d.toLocaleDateString(undefined,{month:"short",day:"numeric"}))+'</span></button>';
   }).join("");
-  h+='<p class="fine">Unofficial fan-made scorekeeper. Games are saved on this device.</p>';
+  h+='<p class="fine">Unofficial fan-made scorekeeper. Games are saved on this device.</p>'+
+     '<button class="link" data-act="update" style="align-self:center">Check for updates</button><p class="fine">Version '+VERSION+'</p>';
   return '<main class="screen" id="screen">'+h+'</main>'+nav();
 }
 function stats(id){
@@ -1242,6 +1261,7 @@ var A={
     render();var sc=document.getElementById("scroller")||document.getElementById("screen");if(sc)sc.scrollTop=0;
   },
   endzero:function(){var g=S.game,row=g.rounds[g.rounds.length-1];pending(g).forEach(function(p){var e=row[p.id]=blank();e.status="bank";});A.end();},
+  update:function(){say("Checking\u2026");checkUpdate(true);},
   recap:function(d){S.recap=d.id;S.screen="recap";render();},
   rematch:function(d){var g=findGame(d.id);if(!g||S.game)return;
     startGame(g.players.map(function(p){var r=S.roster.filter(function(x){return x.id===p.id;})[0]||p;return {id:p.id,name:r.name,emoji:r.emoji};}),g.target);render();},
@@ -1284,6 +1304,8 @@ document.addEventListener("keydown",function(ev){
 function start(data){
   S=(data&&Array.isArray(data.roster))?data:(load()||fresh());
   render();
+  checkUpdate(false);
+  document.addEventListener("visibilitychange",function(){if(!document.hidden)checkUpdate(false);});
 }
 var hot=window.claude&&window.claude.hot;
 if(hot&&hot.snapshot)hot.snapshot(function(){return S;});
