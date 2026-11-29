@@ -13,7 +13,7 @@
 <title>Flip 7 Scorekeeper</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Bebas+Neue&family=Russo+One&family=Berkshire+Swash&family=Bowlby+One&family=Henny+Penny&family=Chewy&family=Lilita+One&family=Cinzel:wght@900&family=Uncial+Antiqua&family=Limelight&family=Lobster&family=Onest:wght@400;500;600;700;800&family=Paytone+One&family=Pixelify+Sans:wght@700&family=Shrikhand&family=Titan+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Bebas+Neue&family=Black+Ops+One&family=Mountains+of+Christmas:wght@700&family=Pacifico&family=Russo+One&family=Berkshire+Swash&family=Bowlby+One&family=Henny+Penny&family=Chewy&family=Lilita+One&family=Cinzel:wght@900&family=Uncial+Antiqua&family=Limelight&family=Lobster&family=Onest:wght@400;500;600;700;800&family=Paytone+One&family=Pixelify+Sans:wght@700&family=Shrikhand&family=Titan+One&display=swap" rel="stylesheet">
 <style>
 /* Layout idea: a 1970s game-night scoresheet. Cream paper, chocolate ink, a sunburst behind the
    logo and a four-colour racing stripe under every header. Players run across the top with their
@@ -118,6 +118,62 @@
 [data-skin="flap"] .num{font-size:30px}
 [data-skin="flap"] .btn.big{letter-spacing:.06em;font-size:25px}
 [data-skin="flap"] .bar h1{letter-spacing:.05em;font-size:24px}
+[data-skin="xmas"]{
+  --bg:#f3f7f1; --surface:#ffffff; --ink:#1f3a2a; --muted:#5f7a68; --line:#d5e3d6;
+  --accent:#c8202f; --sun:#f2c230; --good:#1f8a4c; --bust:#a8182b; --ice:#3b8fc4; --pink:#c2457a;
+  --on:#3a2a05; --onb:#ffffff; --ont:#fff; --ong:#fff; --shade:#1f3a2a; --live:#fdeecb; --dot:#c8202f24;
+  --b1:#1f8a4c; --b2:#27a05a; --veil:rgb(20 40 28 / .55); --gold:#a8780a; --logo:#ffffff; --lsh:#c8202f;
+  --stripe:repeating-linear-gradient(90deg,#c8202f 0 14px,#fff 14px 28px,#1f8a4c 28px 42px,#fff 42px 56px);
+  --display:"Lilita One","Arial Black",sans-serif; --script:"Mountains of Christmas","Lilita One",cursive;
+  color-scheme:light;
+}
+[data-skin="xmas"] .hero::before{content:"\2744";position:absolute;left:14px;top:8px;font-size:30px;color:#fff}
+[data-skin="xmas"] .logo{font-size:60px}
+[data-skin="camo"]{
+  --bg:#343a24; --surface:#454c30; --ink:#f1ead2; --muted:#c0b995; --line:#5d6541;
+  --accent:#ff7a1a; --sun:#e8c35a; --good:#8fbf4f; --bust:#e05038; --ice:#6fb7c9; --pink:#d98fa0;
+  --on:#22260f; --onb:#f1ead2; --ont:#1f230f; --ong:#1f230f; --shade:#191c0e; --live:#586039; --dot:#00000000;
+  --b1:#454c30; --b2:#525a38; --veil:rgb(10 12 5 / .68); --gold:#e8c35a; --logo:#ff7a1a; --lsh:#191c0e;
+  --stripe:linear-gradient(to bottom,#ff7a1a 0 35%,#191c0e 35% 65%,#ff7a1a 65%);
+  --display:"Russo One","Arial Black",Impact,sans-serif; --script:"Black Ops One","Russo One",sans-serif;
+  color-scheme:dark;
+}
+[data-skin="camo"] body{background-image:radial-gradient(ellipse 60px 34px at 20% 30%,#2a2f1c 98%,transparent),radial-gradient(ellipse 80px 40px at 70% 20%,#4e5530 98%,transparent),
+  radial-gradient(ellipse 50px 60px at 85% 70%,#5b4a2e 98%,transparent),radial-gradient(ellipse 90px 44px at 35% 80%,#2a2f1c 98%,transparent),
+  radial-gradient(ellipse 46px 30px at 55% 52%,#6a6b3f 98%,transparent);background-size:260px 240px}
+[data-skin="camo"] .logo{font-size:50px}
+[data-skin="vegas"]{
+  --bg:#150a0e; --surface:#26131a; --ink:#fff1d0; --muted:#c9a9a0; --line:#4a2530;
+  --accent:#e0123a; --sun:#ffcc33; --good:#2bd67b; --bust:#ff4d5e; --ice:#2a9fd6; --pink:#d6408a;
+  --on:#2a1500; --onb:#fff1d0; --ont:#fff; --ong:#07210f; --shade:#000000; --live:#3d1d28; --dot:#ffcc331c;
+  --b1:#3a0f1a; --b2:#551626; --veil:rgb(0 0 0 / .7); --gold:#ffcc33; --logo:#ffcc33; --lsh:#e0123a;
+  --stripe:repeating-linear-gradient(90deg,#ffcc33 0 10px,#150a0e 10px 20px);
+  --display:"Paytone One","Arial Black",sans-serif; --script:"Limelight","Paytone One",serif;
+  color-scheme:dark;
+}
+[data-skin="beach"]{
+  --bg:#e9f8f6; --surface:#ffffff; --ink:#0f4a58; --muted:#4f8590; --line:#c4e8e6;
+  --accent:#ff6b5a; --sun:#ffd04a; --good:#14a88a; --bust:#e2455f; --ice:#1c9fd0; --pink:#e85aa0;
+  --on:#4a3200; --onb:#0f4a58; --ont:#fff; --ong:#fff; --shade:#0f4a58; --live:#fff0c2; --dot:#1c9fd01c;
+  --b1:#7fdbe0; --b2:#a6e8ea; --veil:rgb(10 60 70 / .5); --gold:#b9820a; --logo:#ffffff; --lsh:#ff6b5a;
+  --stripe:linear-gradient(to bottom,#ff6b5a 0 25%,#ffd04a 25% 50%,#14a88a 50% 75%,#1c9fd0 75%);
+  --display:"Lilita One","Arial Black",sans-serif; --script:"Pacifico","Lilita One",cursive;
+  color-scheme:light;
+}
+[data-skin="beach"] body{background-image:linear-gradient(#bfeaf5,#e6f8f4 46%,#fbeccb);background-size:100% 100%;background-attachment:fixed}
+[data-skin="beach"] .hero::before{content:"\1F334";position:absolute;left:10px;top:6px;font-size:36px}
+[data-skin="beach"] .logo{font-size:58px}
+[data-skin="hoops"]{
+  --bg:#0f2a66; --surface:#18398a; --ink:#fdf6e0; --muted:#a9bde8; --line:#2c4fa6;
+  --accent:#ffc21a; --sun:#ffe07a; --good:#3fd08a; --bust:#ff6b5e; --ice:#6cc5ff; --pink:#ff8fc0;
+  --on:#10204a; --onb:#fdf6e0; --ont:#10204a; --ong:#10204a; --shade:#071a45; --live:#254daa; --dot:#ffffff14;
+  --b1:#18398a; --b2:#2049ab; --veil:rgb(4 12 36 / .7); --gold:#ffc21a; --logo:#ffc21a; --lsh:#071a45;
+  --stripe:linear-gradient(to bottom,#ffc21a 0 30%,#fdf6e0 30% 70%,#ffc21a 70%);
+  --display:"Russo One","Arial Black",Impact,sans-serif; --script:"Russo One","Arial Black",sans-serif;
+  color-scheme:dark;
+}
+[data-skin="hoops"] .hero::before{content:"\1F3C0";position:absolute;left:12px;top:8px;font-size:32px}
+[data-skin="hoops"] .logo{font-size:54px}
 [data-skin="spell"] .btn.primary,[data-skin="spell"] .streak,[data-skin="arcade"] .btn.primary,[data-skin="felt"] .btn.primary,[data-skin="felt"] .streak{color:var(--ont)}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overscroll-behavior:none;-webkit-text-size-adjust:100%}
@@ -440,6 +496,18 @@ tr.live .rd{background:var(--sun);color:var(--ink)}
 .fr.done .fc i.on{background:#fbbf24;border-color:#fbbf24}
 @media (min-width:700px){.fbw{padding:14px}.fb{gap:10px}.fe{font-size:34px}.fn{font-size:30px}.fc{gap:5px}.fc i{width:26px;height:38px;font-size:26px}.fd b{width:34px;height:48px;font-size:42px}}
 
+/* extra meters */
+.lts{display:flex;gap:2px;justify-content:center;height:11px;align-items:center}
+.lts i{width:7px;height:9px;border-radius:50%/60% 60% 42% 42%;background:var(--line)}
+.lts i.on:nth-child(3n+1){background:#e0243a;box-shadow:0 0 6px #e0243a}
+.lts i.on:nth-child(3n+2){background:#f2c230;box-shadow:0 0 6px #f2c230}
+.lts i.on:nth-child(3n){background:#22a558;box-shadow:0 0 6px #22a558}
+.erow{display:flex;justify-content:center;font-size:8.5px;line-height:1.2;letter-spacing:-1px}
+.erow i{font-style:normal;opacity:.22;filter:grayscale(1)}
+.erow i.on{opacity:1;filter:none}
+.trail em{position:absolute;top:-1px;left:calc((100% - 28px)*var(--p)/100);font-style:normal;font-size:13px;line-height:1.2}
+@media (min-width:700px){.lts{height:16px;gap:4px}.lts i{width:11px;height:14px}.erow{font-size:14px}.trail em{font-size:19px;top:0}}
+
 /* trophy case */
 .cases{display:flex;flex-direction:column;gap:12px}
 .tc{background:var(--surface);border:2px solid var(--ink);border-radius:16px;box-shadow:0 4px 0 var(--shade);padding:12px;display:flex;flex-direction:column;gap:10px}
@@ -526,6 +594,21 @@ var QM={
   big:["Abracadabra! {n} conjures {s}.","{s} points out of thin air. Nice trick, {n}."],
   saved:["A lucky charm, then bust anyway. Poor {n}."]
 };
+var QX={bust:["Coal for {n}. Bust!","{n} got tangled in the lights.","Bah, humbug. {n} busts."],ice:["{b} left {n} out in the snow.","Frosty! {b} froze {n}."],
+  self:["{n} froze like a snowman."],cold:["{n} is frozen like a snowman."],f7:["FLIP 7! {n} is top of the nice list. +15!"],
+  big:["Ho ho ho! {n} unwraps {s}.","{s} points under the tree for {n}."],saved:["A Christmas miracle, then bust anyway. Poor {n}."]};
+var QC={bust:["{n} spooked the herd. Bust!","{n} stepped on a twig.","Nothing in the freezer for {n}."],ice:["{b} froze {n} like a deer in headlights.","{b} left {n} out in the cold blind."],
+  self:["{n} froze up in the stand."],cold:["{n} froze like a deer in headlights."],f7:["FLIP 7! {n} tagged out. +15!"],
+  big:["Trophy buck! {n} bags {s}.","{n} hauls in {s}. Somebody get the truck."],saved:["Second shot, still a miss. Poor {n}."]};
+var QV={bust:["House wins. {n} busts.","{n} went all in. Bad call.","Snake eyes for {n}."],ice:["{b} cashed {n} out early.","{b} cut {n} off at the table."],
+  self:["{n} folded on their own."],cold:["{n} is out of the hand."],f7:["JACKPOT! {n} flips 7. +15!"],
+  big:["High roller! {n} banks {s}.","{s} on the table. {n} is on a heater."],saved:["One more spin, then bust anyway. Poor {n}."]};
+var QB={bust:["{n} got sunburnt. Bust!","{n} missed the flight.","Lost luggage for {n}."],ice:["{b} dropped ice down {n}\u2019s shirt.","Brain freeze! {b} got {n} with a slushie."],
+  self:["{n} fell asleep in the shade."],cold:["{n} is chilling by the pool."],f7:["FLIP 7! {n} got the upgrade to first class. +15!"],
+  big:["{n} banks {s}. Drinks are on them.","{s} points and an ocean view for {n}."],saved:["Extra sunscreen, burnt anyway. Poor {n}."]};
+var QH={bust:["Airball! {n} busts.","{n} got blocked at the rim.","Traveling. {n} turns it over."],ice:["{b} put {n} on the bench.","{b} iced {n} at the line."],
+  self:["{n} called their own timeout."],cold:["{n} is riding the bench."],f7:["FLIP 7! {n} from downtown! +15!"],
+  big:["Splash! {n} drains {s}.","{n} is heating up with {s}."],saved:["Got the rebound, missed again. Poor {n}."]};
 var AWQ={"Bust champion":"Fearless. Also pointless.","Big round":"One glorious hand.","Lucky seven":"Seven cards, zero regrets.",
   "Ice cold":"Friendship optional.","Frozen solid":"Everyone\u2019s favourite target.","Nine lives":"Should have busted. Didn\u2019t."};
 var COL=["#e4572e","#2f7f93","#5b8c3a","#f2b632","#8d5a97","#c2557a","#3d6fa3","#a0522d"];
@@ -537,7 +620,9 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function sum(a){return a.reduce(function(x,y){return x+y;},0);}
 var SKINS=[["retro","Retro 70s","Cream paper, sunburst and racing stripes"],["bright","Bright","Bold primaries on a clean light background"],
-  ["diner","Diner","Mint, cherry red and a checkerboard trim"],["arcade","Arcade","Dark, neon and pixelated"],["felt","Card Night","Green felt with gold lettering"],["quest","Quest","Old parchment, forest green and gold"],["spell","Spellbook","Midnight sky, candle gold and bubbling potions"],["flap","Flip Board","A split-flap scoreboard, with seven cards to flip on the way to the target"],["sweets","Sweet Trail","Candy colours, with a board-game path for the scores"]];
+  ["diner","Diner","Mint, cherry red and a checkerboard trim"],["arcade","Arcade","Dark, neon and pixelated"],["felt","Card Night","Green felt with gold lettering"],["quest","Quest","Old parchment, forest green and gold"],["spell","Spellbook","Midnight sky, candle gold and bubbling potions"],["flap","Flip Board","A split-flap scoreboard, with seven cards to flip on the way to the target"],["xmas","Christmas","Red, green and gold with a string of lights"],["camo","Deer Camp","Camo and blaze orange"],
+  ["vegas","Casino","Neon red and gold on black, with a stack of coins"],["beach","Vacation","Turquoise sea, sand and sunset coral"],
+  ["hoops","Blue & Gold","Hardwood blue and gold for basketball night"],["sweets","Sweet Trail","Candy colours, with a board-game path for the scores"]];
 function skinOK(k){return SKINS.some(function(x){return x[0]===k;});}
 function applySkin(){
   try{
@@ -556,7 +641,7 @@ function hue(n){
 }
 function toast(kind,color,vars){
   try{
-    var QT={sweets:QS,spell:QM}, list=(QT[S.skin]&&QT[S.skin][kind])||Q[kind], t=list[Math.floor(Math.random()*list.length)].replace(/\{(\w)\}/g,function(m,k){return vars[k];});
+    var QT={sweets:QS,spell:QM,xmas:QX,camo:QC,vegas:QV,beach:QB,hoops:QH}, list=(QT[S.skin]&&QT[S.skin][kind])||Q[kind], t=list[Math.floor(Math.random()*list.length)].replace(/\{(\w)\}/g,function(m,k){return vars[k];});
     var el=document.getElementById("toast");
     el.textContent=t;el.className="toast"+(color==="var(--sun)"?" sun":"");el.style.setProperty("--k",color);
     void el.offsetWidth;el.className+=" show";
@@ -686,6 +771,13 @@ function meterHTML(pct,i){
       '<path d="'+fl+'" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>'+
       '<path d="M8.5 3h9" stroke="var(--sun)" stroke-width="2.6" stroke-linecap="round"/>'+
       (pct>=100?'<path d="M13 -1l1 2.4 2.4 1-2.4 1-1 2.4-1-2.4-2.4-1 2.4-1z" fill="var(--sun)"/>':'')+'</svg>';
+  }
+  if(k==="xmas"){for(j=0;j<10;j++)h+='<i'+(j<n?' class="on"':'')+'></i>';return '<span class="lts">'+h+'</span>';}
+  if(k==="camo"||k==="hoops"){for(j=0;j<10;j++)h+='<i'+(j<n?' class="on"':'')+'>'+(k==="camo"?"\ud83d\udc3e":"\ud83c\udfc0")+'</i>';return '<span class="erow">'+h+'</span>';}
+  if(k==="beach")return '<span class="trail" style="--p:'+pct+'"><em>\u2708\ufe0f</em><b>\ud83c\udfdd</b></span>';
+  if(k==="vegas"){
+    for(j=0;j<10;j++)h+='<ellipse cx="13" cy="'+(36-3.3*j).toFixed(1)+'" rx="9" ry="3" fill="'+(j<n?'#ffcc33':'none')+'" stroke="'+(j<n?'#8a6400':'var(--line)')+'" stroke-width="1.2"/>';
+    return '<svg class="shake" viewBox="0 0 26 40" width="22" height="34" aria-hidden="true">'+h+'</svg>';
   }
   if(k==="arcade"||k==="felt"){
     for(j=0;j<10;j++)h+='<i'+(j<n?' class="on"':'')+'></i>';
