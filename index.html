@@ -298,6 +298,10 @@ tr.live .rd{background:var(--sun);color:var(--ink)}
 .bdg.ice{background:var(--ice);transform:rotate(-2deg)}.bdg.f7{background:var(--sun);color:var(--ink);transform:rotate(3deg)}.bdg.sc{background:var(--pink)}
 .foot{padding:10px 16px calc(12px + env(safe-area-inset-bottom));background:var(--bg);border-top:2px solid var(--ink);display:flex;flex-direction:column;gap:8px}
 .foot .btn{width:100%}
+.foot .link{align-self:center}
+.btn.sun{color:var(--on)}
+.fin{background:var(--sun);color:var(--on);border-bottom:2px solid var(--ink);padding:9px 14px;text-align:center;font-family:var(--display);font-size:19px;line-height:1.15;animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+.fin small{display:block;font-family:var(--body);font-weight:700;font-size:13px;margin-top:2px}
 .stand{display:flex;gap:5px;overflow-x:auto;padding:1px 1px 4px;-webkit-overflow-scrolling:touch}
 .sd{flex:1 0 auto;display:grid;grid-template-columns:auto auto auto;align-items:center;justify-content:center;gap:1px 3px;border:2px solid var(--ink);border-radius:12px;background:var(--surface);
   padding:5px 5px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -1028,10 +1032,17 @@ function vGame(){
   var hint=left?(f7?"Flip 7! The round is over. Score everyone else as they stand.":plural(left,"player")+" still to score. Tap a + to enter a hand.")
     :"Everyone is scored. Tap any cell to fix it.";
   if(g.tie&&left===g.players.length)hint="Tied at "+g.tie+". This is a tiebreaker round.";
+  var L=lead(g), reached=L.max>=g.target, sole=L.ps.length===1, fin='';
+  if(reached){
+    fin='<div class="fin">'+(sole?esc(L.ps[0].emoji)+' '+esc(L.ps[0].name)+' has reached '+g.target+'!':'Tied at '+L.max+'!')+
+      '<small>'+(left?'Score the other '+plural(left,"player")+' for this round, then end the game.':sole?'Everyone is scored. Tap End game below.':'Everyone is scored. End the round to play a tiebreaker.')+'</small></div>';
+    hint=left?plural(left,"player")+" still to score before the game can end.":sole?"The game ends at the end of this round.":hint;
+  }
   return bar("Round "+rn,"First to "+g.target,"home")+(S.skin==="sweets"?boardHTML(g,false):S.skin==="flap"?flapHTML(g,false):'')+
-    '<div class="scroller" id="scroller">'+gridHTML(g,false)+'</div>'+
+    fin+'<div class="scroller" id="scroller">'+gridHTML(g,false)+'</div>'+
     '<div class="foot">'+standings(g)+'<p class="hint">'+esc(hint)+'</p>'+
-    '<button class="btn primary big" data-act="end"'+(left?' disabled':'')+'>End round '+rn+'</button>'+
+    '<button class="btn '+(reached&&sole?'sun':'primary')+' big" data-act="end"'+(left?' disabled':'')+'>'+(reached&&sole?'End game':'End round '+rn)+'</button>'+
+    (reached&&left?'<button class="link" data-act="endzero">End now and give unscored players 0 for this round</button>':'')+
     (rn>1||!left?'':'')+'</div>';
 }
 function vRecap(){
@@ -1176,6 +1187,7 @@ var A={
     }else{g.tie=L.max>=g.target?L.max:null;g.rounds.push({});}
     render();var sc=document.getElementById("scroller")||document.getElementById("screen");if(sc)sc.scrollTop=0;
   },
+  endzero:function(){var g=S.game,row=g.rounds[g.rounds.length-1];pending(g).forEach(function(p){var e=row[p.id]=blank();e.status="bank";});A.end();},
   recap:function(d){S.recap=d.id;S.screen="recap";render();},
   rematch:function(d){var g=findGame(d.id);if(!g||S.game)return;
     startGame(g.players.map(function(p){var r=S.roster.filter(function(x){return x.id===p.id;})[0]||p;return {id:p.id,name:r.name,emoji:r.emoji};}),g.target);render();},
