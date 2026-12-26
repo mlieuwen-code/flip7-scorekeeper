@@ -313,6 +313,7 @@ button{cursor:pointer;border:0;background:none;padding:0;touch-action:manipulati
 .app{height:100%;max-width:640px;margin:0 auto;display:flex;flex-direction:column;
   padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
 .screen{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px;display:flex;flex-direction:column;gap:14px}
+.screen>*{flex-shrink:0}
 
 .btn{min-height:50px;border-radius:14px;font-weight:800;font-size:16px;padding:0 16px;background:var(--surface);
   border:2px solid var(--ink);box-shadow:0 4px 0 var(--shade);transition:transform .06s,box-shadow .06s}
@@ -696,7 +697,7 @@ tr.live .rd{background:var(--sun);color:var(--ink)}
 (function(){
 "use strict";
 var KEY="flip7-scorekeeper-v2";
-var VERSION="20261129-054602";
+var VERSION="20261226-052516";
 var NUMS=[0,1,2,3,4,5,6,7,8,9,10,11,12], MODS=[2,4,6,8,10];
 var EMO=["🦊", "🐻", "🦉", "🐸", "🐙", "🦁", "🐼", "🐨", "🐯", "🐵", "🦄", "🐲", "🦖", "🐳", "🦋", "🐝", "🐢", "🦩", "🐧", "🦝", "🐶", "🐱", "🐭", "🐹", "🐰", "🐮", "🐷", "🐔", "🦆", "🦅", "🦇", "🐺", "🐗", "🐴", "🦓", "🦒", "🐘", "🦏", "🦛", "🐪", "🦘", "🦥", "🦦", "🦨", "🦔", "🐿", "🦜", "🦚", "🦢", "🐊", "🐍", "🦎", "🦈", "🐬", "🐡", "🦀", "🦞", "🦑", "🐌", "🐞", "🦗", "🕷", "😎", "🤠", "🥳", "🤓", "😈", "👻", "👽", "🤖", "🎃", "💀", "🤡", "👹", "🧙", "🧛", "🧟", "🧜", "🧚", "🥷", "🦸", "🦹", "🤴", "👸", "🎅", "🧑‍🚀", "🌵", "🍄", "🌻", "🌴", "🍀", "🌈", "🔥", "⚡", "❄️", "🌙", "⭐", "☀️", "🌊", "🌋", "☄️", "🪐", "🍕", "🌮", "🍩", "🍔", "🍟", "🌭", "🥨", "🥑", "🍉", "🍓", "🍒", "🍍", "🥥", "🌶", "🧀", "🥓", "🍪", "🧁", "🍦", "🍿", "🍺", "☕", "🎸", "🚀", "👑", "💎", "🎲", "🃏", "🎯", "🎱", "🏆", "🎩", "🕶", "🧨", "💣", "🔮", "🧲", "🛸", "🚂", "🚜", "🏎", "⚓", "🎈", "🪓", "🔨", "🧰", "⚽", "🏀", "🏈", "⚾", "🏒", "🥊", "🎳", "🛹", "🏄", "🎣"];
 var TAGS=["Push your luck. We\u2019ll do the math.","One more card. What could go wrong?","Hit me. No, wait. Okay, hit me.","Counting cards so you don\u2019t have to."];
